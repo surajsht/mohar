@@ -1,4 +1,4 @@
-import TransactionTable from "../component/TransactionTable";
+import TransactionList from "../component/TransactionList";
 import { FaPlus } from "react-icons/fa";
 
 const Transaction = () => {
@@ -19,7 +19,7 @@ const Transaction = () => {
         </button>
       </div>
 
-      <TransactionTable />
+      <TransactionList />
     </div>
   );
 };

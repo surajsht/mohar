@@ -1,4 +1,5 @@
 import MockExpenses from "../mocks/MockExpenses";
+import FormatAmount from "../utils/format";
 
 const TransactionTable = () => {
   return (
@@ -22,8 +23,10 @@ const TransactionTable = () => {
                 </div>
               </div>
 
-              <span className="shrink-0 font-semibold sm:text-xl">
-                Rs.{expense.amount}
+              <span
+                className={`shrink-0 font-semibold sm:text-xl ${expense.amount > 0 ? "text-income" : "text-danger"}`}
+              >
+                {FormatAmount(expense.amount)}
               </span>
             </li>
           );

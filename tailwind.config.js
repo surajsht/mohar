@@ -17,6 +17,9 @@ export default {
           DEFAULT: "#277C78",
           hover: "#1F6360",
         },
+
+        income: "#277C78",
+        danger: "#C94736",
       },
     },
   },

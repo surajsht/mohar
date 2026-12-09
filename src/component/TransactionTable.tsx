@@ -11,7 +11,7 @@ const TransactionTable = () => {
               key={expense.id}
               className="flex items-center justify-between gap-3 bg-card border border-line px-3 py-4 rounded-lg sm:px-5 sm:py-4"
             >
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <h2 className="truncate font-semibold text-sm sm:text-lg">
                   {expense.name}
                 </h2>

@@ -7,6 +7,7 @@ export default {
         inter: ["Inter", "sans-serif"],
       },
       colors: {
+        sidebar: "#201F24",
         page: "#F8F4F0",
         card: "#FFFFFF",
         ink: "#201F24",

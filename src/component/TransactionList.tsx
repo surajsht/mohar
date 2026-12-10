@@ -1,8 +1,16 @@
 import MockExpenses from "../mocks/MockExpenses";
 import FormatAmount from "../utils/format";
 import { HiDotsHorizontal } from "react-icons/hi";
+import EditTransactionPopup from "./EditTransactionPopup";
+import { useState } from "react";
 
 const TransactionList = () => {
+  const [isEditing, setIsEditing] = useState<boolean>(false);
+
+  const closeEditingPopup = () => {
+    setIsEditing(false);
+  };
+
   return (
     <>
       <div className="hidden lg:block bg-card border border-line rounded-lg">
@@ -64,6 +72,7 @@ const TransactionList = () => {
               <li
                 key={expense.id}
                 className="flex items-center justify-between gap-3 bg-card border border-line px-3 py-4 rounded-lg sm:px-5 sm:py-4"
+                onClick={() => setIsEditing(true)}
               >
                 <div className="min-w-0 flex-1">
                   <h2 className="truncate font-semibold text-sm sm:text-lg">
@@ -87,6 +96,8 @@ const TransactionList = () => {
           })}
         </ul>
       </div>
+
+      {isEditing && <EditTransactionPopup closePopup={closeEditingPopup} />}
     </>
   );
 };

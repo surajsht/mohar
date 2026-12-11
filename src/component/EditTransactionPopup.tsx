@@ -1,11 +1,36 @@
 import { FiMinusCircle, FiPlusCircle } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
+import { type ExpenseRecord } from "../mocks/MockExpenses";
+import { useState } from "react";
 
 type EditTransactionPopupType = {
   closePopup: () => void;
+  editingExpense: ExpenseRecord | null;
 };
 
-const EditTransactionPopup = ({ closePopup }: EditTransactionPopupType) => {
+const EditTransactionPopup = ({
+  closePopup,
+  editingExpense,
+}: EditTransactionPopupType) => {
+  const [name, setName] = useState<string>(editingExpense?.name ?? "");
+  const [amount, setAmount] = useState<number>(editingExpense?.amount ?? 0);
+  const [category, setCategory] = useState<string>(
+    editingExpense?.category ?? "",
+  );
+  const [date, setDate] = useState<string>(editingExpense?.date ?? "");
+  const [isIncome, setIsIncome] = useState<boolean>(
+    (editingExpense?.amount ?? 0) > 0,
+  );
+
+  const buttonBg = {
+    income: "bg-page text-income border-income",
+    expense: "bg-page text-danger border-danger",
+  };
+
+  const handleTransactionType = (transactionType: string) => {
+    transactionType === "income" ? setIsIncome(true) : setIsIncome(false);
+  };
+
   return (
     <div className="fixed inset-0 h-screen w-screen flex items-center justify-center">
       <div className="fixed inset-0 h-full w-full bg-sidebar/50 z-10"></div>
@@ -27,12 +52,18 @@ const EditTransactionPopup = ({ closePopup }: EditTransactionPopupType) => {
 
         <div className="px-6 space-y-6 pb-6 mb-6 border-b-2 border-line">
           <div className="flex items-center gap-2">
-            <button className="flex items-center justify-center gap-3 flex-1 border-2 border-line rounded-lg px-2 py-3 text-lg">
+            <button
+              className={`flex items-center justify-center gap-3 flex-1 border-2  rounded-lg px-2 py-3 text-lg ${!isIncome ? buttonBg.expense : "border-line"} hover:bg-danger hover:text-white focus:ring-1 focus:ring-danger focus:border-danger focus:outline-none`}
+              onClick={() => handleTransactionType("expense")}
+            >
               <FiMinusCircle size={20} />
               Expense
             </button>
 
-            <button className="flex items-center justify-center gap-3 flex-1 border-2 border-line rounded-lg px-2 py-3 text-lg">
+            <button
+              className={`flex items-center justify-center gap-3 flex-1 border-2  rounded-lg px-2 py-3 text-lg ${isIncome ? buttonBg.income : "border-line"} hover:bg-income hover:text-white focus:ring-1 focus:ring-income focus:border-income focus:outline-none`}
+              onClick={() => handleTransactionType("income")}
+            >
               <FiPlusCircle size={20} />
               Income
             </button>
@@ -48,6 +79,8 @@ const EditTransactionPopup = ({ closePopup }: EditTransactionPopupType) => {
                 id="name"
                 name="name"
                 className="w-full rounded-lg border border-line px-3 py-2 outline-none transition focus:border-primary focus:ring-3 focus:ring-primary"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
               />
             </div>
 
@@ -68,6 +101,8 @@ const EditTransactionPopup = ({ closePopup }: EditTransactionPopupType) => {
                   id="amount"
                   name="amount"
                   className="w-full flex-1 border-0 px-3 py-2 text-sm outline-none"
+                  value={Math.abs(amount)}
+                  onChange={(e) => setAmount(parseInt(e.target.value))}
                 />
               </div>
             </div>
@@ -84,6 +119,8 @@ const EditTransactionPopup = ({ closePopup }: EditTransactionPopupType) => {
                 id="category"
                 name="category"
                 className="w-full rounded-lg border border-line px-3 py-2 outline-none transition focus:border-primary focus:ring-3 focus:ring-primary"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
               />
             </div>
 
@@ -96,6 +133,8 @@ const EditTransactionPopup = ({ closePopup }: EditTransactionPopupType) => {
                 id="date"
                 name="date"
                 className="w-full rounded-lg border border-line px-3 py-2 outline-none transition focus:border-primary focus:ring-3 focus:ring-primary"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
               />
             </div>
           </form>
@@ -105,6 +144,7 @@ const EditTransactionPopup = ({ closePopup }: EditTransactionPopupType) => {
           <button
             type="button"
             className="rounded-lg px-4 py-2 font-medium text-gray-700 transition hover:bg-sidebar hover:text-white"
+            onClick={closePopup}
           >
             Cancel
           </button>

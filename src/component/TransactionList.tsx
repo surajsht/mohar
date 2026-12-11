@@ -3,9 +3,18 @@ import FormatAmount from "../utils/format";
 import { HiDotsHorizontal } from "react-icons/hi";
 import EditTransactionPopup from "./EditTransactionPopup";
 import { useState } from "react";
+import { type ExpenseRecord } from "../mocks/MockExpenses";
 
 const TransactionList = () => {
   const [isEditing, setIsEditing] = useState<boolean>(false);
+  const [editingExpense, setEditingExpense] = useState<ExpenseRecord | null>(
+    null,
+  );
+
+  const openEditingPopup = (expenseDetail: ExpenseRecord) => {
+    setIsEditing(true);
+    setEditingExpense(expenseDetail);
+  };
 
   const closeEditingPopup = () => {
     setIsEditing(false);
@@ -66,13 +75,13 @@ const TransactionList = () => {
       </div>
 
       <div className="lg:hidden">
-        <ul className="space-y-4">
+        <ul className="space-y-2">
           {MockExpenses.map((expense) => {
             return (
               <li
                 key={expense.id}
-                className="flex items-center justify-between gap-3 bg-card border border-line px-3 py-4 rounded-lg sm:px-5 sm:py-4"
-                onClick={() => setIsEditing(true)}
+                className="flex items-center justify-between gap-3 bg-card border border-line px-3 py-4 rounded-lg sm:px-5 sm:py-4 cursor-pointer"
+                onClick={() => openEditingPopup(expense)}
               >
                 <div className="min-w-0 flex-1">
                   <h2 className="truncate font-semibold text-sm sm:text-lg">
@@ -97,7 +106,12 @@ const TransactionList = () => {
         </ul>
       </div>
 
-      {isEditing && <EditTransactionPopup closePopup={closeEditingPopup} />}
+      {isEditing && (
+        <EditTransactionPopup
+          closePopup={closeEditingPopup}
+          editingExpense={editingExpense}
+        />
+      )}
     </>
   );
 };

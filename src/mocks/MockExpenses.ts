@@ -1,4 +1,4 @@
-type ExpenseRecord = {
+export type ExpenseRecord = {
   id: number;
   create_at: string;
   name: string;

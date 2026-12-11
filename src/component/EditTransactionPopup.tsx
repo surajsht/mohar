@@ -32,11 +32,13 @@ const EditTransactionPopup = ({
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-sidebar/50  p-2">
-      <div className="z-20 w-[90%] md:max-w-[680px] max-h-[90dvh] overflow-y-auto bg-card rounded-xl py-8">
-        <div className="flex justify-between gap-6 mb-6 pb-6 border-b-2 border-line px-3">
+    <div className="fixed inset-0 flex items-center justify-center bg-sidebar/50">
+      <div className="z-20 w-[90%] md:max-w-[680px] max-h-[90dvh] overflow-y-auto no-scrollbar bg-card rounded-xl py-4 md:py-8">
+        <div className="flex justify-between gap-3 md:gap-6 mb-4 pb-4 md:mb-6 md:pb-6 border-b-2 border-line px-3">
           <div className="flex-1">
-            <h2 className="text-2xl font-semibold"> Edit Transaction </h2>
+            <h2 className="text-xl md:text-2xl font-semibold leading-tight">
+              Edit Transaction
+            </h2>
             <p className="text-muted">Update the details of this transaction</p>
           </div>
 
@@ -48,10 +50,10 @@ const EditTransactionPopup = ({
           </button>
         </div>
 
-        <div className="px-3 space-y-6 pb-6 mb-6 border-b-2 border-line">
+        <div className="px-3 space-y-6 pb-4 mb-4 md:pb-6 md:mb-6 border-b-2 border-line">
           <div className="flex items-center gap-2">
             <button
-              className={`flex items-center justify-center gap-3 flex-1 border-2  rounded-lg px-2 py-3 text-lg ${!isIncome ? buttonBg.expense : "border-line"} hover:bg-danger hover:text-white focus:ring-1 focus:ring-danger focus:border-danger focus:outline-none`}
+              className={`flex items-center justify-center gap-3 flex-1 border-2 rounded-lg px-2 py-2 md:py-3 text-lg ${!isIncome ? buttonBg.expense : "border-line"} hover:bg-danger hover:text-white focus:ring-1 focus:ring-danger focus:border-danger focus:outline-none`}
               onClick={() => handleTransactionType("expense")}
             >
               <FiMinusCircle size={20} />
@@ -59,7 +61,7 @@ const EditTransactionPopup = ({
             </button>
 
             <button
-              className={`flex items-center justify-center gap-3 flex-1 border-2  rounded-lg px-2 py-3 text-lg ${isIncome ? buttonBg.income : "border-line"} hover:bg-income hover:text-white focus:ring-1 focus:ring-income focus:border-income focus:outline-none`}
+              className={`flex items-center justify-center gap-3 flex-1 border-2 rounded-lg px-2 py-2 md:py-3 text-lg ${isIncome ? buttonBg.income : "border-line"} hover:bg-income hover:text-white focus:ring-1 focus:ring-income focus:border-income focus:outline-none`}
               onClick={() => handleTransactionType("income")}
             >
               <FiPlusCircle size={20} />
@@ -67,7 +69,7 @@ const EditTransactionPopup = ({
             </button>
           </div>
 
-          <form className="space-y-5 rounded-xl">
+          <form className="space-y-3 md:space-y-5 rounded-xl">
             <div className="space-y-1.5">
               <label htmlFor="name" className="text-sm font-medium text-muted">
                 Name

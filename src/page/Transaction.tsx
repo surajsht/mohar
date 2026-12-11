@@ -3,8 +3,8 @@ import { FaPlus } from "react-icons/fa";
 
 const Transaction = () => {
   return (
-    <div className="p-4 space-y-6">
-      <div className="flex items-center justify-between gap-4">
+    <div className="p-4">
+      <div className="flex items-center justify-between gap-4 mb-6">
         <div className="flex-1">
           <h1 className="text-2xl font-bold"> Transactions </h1>
           <p className="text-sm">

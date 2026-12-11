@@ -32,9 +32,7 @@ const EditTransactionPopup = ({
   };
 
   return (
-    <div className="fixed inset-0 h-screen w-screen flex items-center justify-center">
-      <div className="fixed inset-0 h-full w-full bg-sidebar/50 z-10"></div>
-
+    <div className="fixed inset-0 flex items-center justify-center bg-sidebar/50  p-2">
       <div className="z-20 w-[90%] md:max-w-[680px] max-h-[90dvh] overflow-y-auto bg-card rounded-xl py-8">
         <div className="flex justify-between gap-6 mb-6 pb-6 border-b-2 border-line px-3">
           <div className="flex-1">

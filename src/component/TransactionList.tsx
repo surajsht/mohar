@@ -4,20 +4,26 @@ import { HiDotsHorizontal } from "react-icons/hi";
 import EditTransactionPopup from "./EditTransactionPopup";
 import { useState } from "react";
 import { type ExpenseRecord } from "../mocks/MockExpenses";
+import useBodyScrollLock from "../hook/useBodyScrollLock";
 
 const TransactionList = () => {
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [editingExpense, setEditingExpense] = useState<ExpenseRecord | null>(
     null,
   );
 
+  useBodyScrollLock(isModalOpen);
+
   const openEditingPopup = (expenseDetail: ExpenseRecord) => {
     setIsEditing(true);
     setEditingExpense(expenseDetail);
+    setIsModalOpen(true);
   };
 
   const closeEditingPopup = () => {
     setIsEditing(false);
+    setIsModalOpen(false);
   };
 
   return (

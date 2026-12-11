@@ -34,7 +34,7 @@ const EditTransactionPopup = ({
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-sidebar/50">
       <div className="z-20 w-[90%] md:max-w-[680px] max-h-[90dvh] overflow-y-auto no-scrollbar bg-card rounded-xl py-4 md:py-8">
-        <div className="flex justify-between gap-3 md:gap-6 mb-4 pb-4 md:mb-6 md:pb-6 border-b-2 border-line px-3">
+        <div className="flex justify-between gap-3 md:gap-6 mb-4 pb-4 md:mb-6 md:pb-6 border-b-2 border-line px-3 md:px-6">
           <div className="flex-1">
             <h2 className="text-xl md:text-2xl font-semibold leading-tight">
               Edit Transaction
@@ -50,7 +50,7 @@ const EditTransactionPopup = ({
           </button>
         </div>
 
-        <div className="px-3 space-y-6 pb-4 mb-4 md:pb-6 md:mb-6 border-b-2 border-line">
+        <div className="px-3 md:px-6 space-y-6 pb-4 mb-4 md:pb-6 md:mb-6 border-b-2 border-line">
           <div className="flex items-center gap-2">
             <button
               className={`flex items-center justify-center gap-3 flex-1 border-2 rounded-lg px-2 py-2 md:py-3 text-lg ${!isIncome ? buttonBg.expense : "border-line"} hover:bg-danger hover:text-white focus:ring-1 focus:ring-danger focus:border-danger focus:outline-none`}
@@ -140,7 +140,7 @@ const EditTransactionPopup = ({
           </form>
         </div>
 
-        <div className="px-3 flex items-center justify-end gap-4">
+        <div className="px-3 md:px-6 flex items-center justify-end gap-4">
           <button
             type="button"
             className="rounded-lg px-4 py-2 font-medium text-gray-700 transition hover:bg-sidebar hover:text-white"

@@ -2,6 +2,7 @@ import { FiMinusCircle, FiPlusCircle } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
 import { type ExpenseRecord } from "../mocks/MockExpenses";
 import { useState } from "react";
+import useOutsideClick from "../hook/useOutsideClick";
 
 type EditTransactionPopupType = {
   closePopup: () => void;
@@ -22,6 +23,8 @@ const EditTransactionPopup = ({
     (editingExpense?.amount ?? 0) > 0,
   );
 
+  const ref = useOutsideClick(closePopup);
+
   const buttonBg = {
     income: "bg-page text-income border-income",
     expense: "bg-page text-danger border-danger",
@@ -33,7 +36,10 @@ const EditTransactionPopup = ({
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-sidebar/50">
-      <div className="z-20 w-[90%] md:max-w-[680px] max-h-[90dvh] overflow-y-auto no-scrollbar bg-card rounded-xl py-4 md:py-8">
+      <div
+        className="z-20 w-[90%] md:max-w-[680px] max-h-[90dvh] overflow-y-auto no-scrollbar bg-card rounded-xl py-4 md:py-8"
+        ref={ref}
+      >
         <div className="flex justify-between gap-3 md:gap-6 mb-4 pb-4 md:mb-6 md:pb-6 border-b-2 border-line px-3 md:px-6">
           <div className="flex-1">
             <h2 className="text-xl md:text-2xl font-semibold leading-tight">

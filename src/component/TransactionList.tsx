@@ -69,7 +69,10 @@ const TransactionList = () => {
                     {FormatAmount(expense.amount)}
                   </td>
                   <td>
-                    <button>
+                    <button
+                      type="button"
+                      onClick={() => openEditingPopup(expense)}
+                    >
                       <HiDotsHorizontal />
                     </button>
                   </td>

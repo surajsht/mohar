@@ -146,20 +146,30 @@ const EditTransactionPopup = ({
           </form>
         </div>
 
-        <div className="px-3 md:px-6 flex items-center justify-end gap-4">
+        <div className="px-3 md:px-6 flex flex-col-reverse sm:flex-row sm:justify-between gap-3">
           <button
             type="button"
-            className="rounded-lg px-4 py-2 font-medium text-gray-700 transition hover:bg-sidebar hover:text-white"
-            onClick={closePopup}
+            className="rounded-lg border border-danger/40 px-4 py-2 font-medium text-danger transition hover:bg-danger hover:text-white"
           >
-            Cancel
+            Delete
           </button>
-          <button
-            type="submit"
-            className="rounded-lg bg-primary px-4 py-2 font-medium text-white transition hover:bg-primary-hover"
-          >
-            Save Change
-          </button>
+
+          <div className="flex items-center flex-row-reverse sm:flex-row gap-3">
+            <button
+              type="button"
+              className="flex-1 sm:flex-auto rounded-lg px-4 py-2 font-medium text-gray-700 transition hover:bg-sidebar hover:text-white"
+              onClick={closePopup}
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              className="flex-1 sm:flex-auto rounded-lg bg-primary px-4 py-2 font-medium text-white transition hover:bg-primary-hover"
+            >
+              Save Change
+            </button>
+          </div>
         </div>
       </div>
     </div>
